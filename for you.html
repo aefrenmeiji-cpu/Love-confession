@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Confession for Miss A.P.B 💌</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #8b0000, #ff1493, #4b002f);
+      overflow: hidden;
+      font-family: 'Segoe UI', cursive, sans-serif;
+      animation: bgPulse 10s infinite alternate;
+    }
+
+    @keyframes bgPulse {
+      0% { background: radial-gradient(circle at center, #4b002f, #8b0000, #ff1493); }
+      100% { background: radial-gradient(circle at center, #8b0000, #ff1493, #4b002f); }
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: rgba(255, 192, 203, 0.25);
+      border-radius: 50%;
+      animation: rise 20s infinite ease-in;
+      z-index: 0;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 0.6; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      color: #ff99cc;
+      font-size: 24px;
+      animation: floatHearts 9s infinite ease-in;
+      z-index: 0;
+    }
+    @keyframes floatHearts {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    .intro {
+      font-size: 24px;
+      color: white;
+      text-shadow: 2px 2px 6px black;
+      margin-bottom: 20px;
+      z-index: 5;
+      text-align: center;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      font-size: 22px;
+      color: white;
+      background: linear-gradient(45deg, #ff0066, #ff66cc);
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 0, 100, 0.8);
+      transition: transform 0.2s;
+      z-index: 5;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    .message {
+      display: none;
+      margin-top: 30px;
+      padding: 25px;
+      width: 70%;
+      max-width: 500px;
+      max-height: 320px;
+      overflow-y: hidden;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1.6;
+      background: rgba(0,0,0,0.4);
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255, 20, 147, 0.6);
+      animation: fadeIn 2s ease-in-out;
+      z-index: 5;
+    }
+
+    .message p {
+      background: linear-gradient(45deg, violet, pink, gold, cyan, lime);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="intro">💖 I made something special for you, Miss A.P.B... 💖</div>
+
+  <button class="btn" onclick="revealMessage()">Click to Reveal 💌</button>
+
+  <div class="message" id="message">
+  <p id="poem">
+  Dear Miss A.P.B, 💕<br><br>
+  From the moment you stepped into my life,<br>
+  my world changed in ways I never imagined.<br>
+  You became the light in my mornings,<br>
+  the calm in my evenings,<br>
+  and the warmth in every single heartbeat. 🌹<br><br>
+
+  Your laughter feels like the sweetest melody,<br>
+  your eyes like stars that guide me home,<br>
+  and your touch—gentle yet powerful—<br>
+  makes me believe in forever. ✨<br><br>
+
+  I love the way you make ordinary days magical,<br>
+  how even silence with you feels like poetry.<br>
+  Every second spent with you<br>
+  is a memory I want to treasure for all my life. 💖<br><br>
+
+  If I could, I would paint the skies<br>
+  with a thousand sunsets just to show you<br>
+  how deep and endless my love truly is.<br>
+  No words could ever capture it fully,<br>
+  but I promise to spend my days trying.<br><br>
+
+  So here it is, as simple and true as my heart:<br>
+  I love you — completely, endlessly, and only you.<br><br>
+
+  Always yours,<br>
+  ❤️
+</p>
+
+  </div>
+
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="https://www.dropbox.com/s/6d7fprqn046igjd/Largo%20-%20J.S.%20Bach%20-%20from%20Concerto%20No.5.mp3?raw=1" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    function createBubble() {
+      const bubble = document.createElement("div");
+      const size = Math.random() * 40 + 20;
+      bubble.classList.add("bubble");
+      bubble.style.width = size + "px";
+      bubble.style.height = size + "px";
+      bubble.style.left = Math.random() * window.innerWidth + "px";
+      bubble.style.animationDuration = (10 + Math.random() * 10) + "s";
+      document.body.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 20000);
+    }
+    setInterval(createBubble, 1000);
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.fontSize = (20 + Math.random() * 30) + "px";
+      heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+    setInterval(createHeart, 1500);
+
+    function revealMessage() {
+      const msg = document.getElementById('message');
+      msg.style.display = 'block';
+      msg.classList.add('show');
+
+      const music = document.getElementById('bgMusic');
+      music.volume = 0.3;
+      music.play().catch(e => console.log("Music play blocked:", e));
+
+      const poem = document.getElementById('poem');
+      msg.scrollTop = 0;
+      let scrollInterval = setInterval(() => {
+        msg.scrollTop += 1;
+        if (msg.scrollTop + msg.clientHeight >= poem.scrollHeight) {
+          msg.scrollTop = poem.scrollHeight;
+          clearInterval(scrollInterval);
+        }
+      }, 40);
+    }
+  </script>
+
+</body>
+</html>
